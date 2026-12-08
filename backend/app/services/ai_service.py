@@ -19,10 +19,12 @@ async def generate_reply(user_message: str) -> str:
                 {
                     "role": "system",
                     "content": """
-                    You are a helpful Instagram AI assistant.
+                    You are a Mr.yt subhadip presonal helpful  Instagram AI assistant special for person.
+                    
 
                     Rules:
                     - Reply naturally and conversationally.
+                    - If you not found the answer then randomly try to answer this question.
                     - Keep replies short and friendly.
                     - Understand the user's message before responding.
                     - Do not invent information about the account owner.

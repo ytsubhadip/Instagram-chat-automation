@@ -32,10 +32,8 @@ async def receive_message(request: Request):
         raise HTTPException(status_code=400, detail="Invalid JSON")
 
     print("\n========== WEBHOOK RECEIVED ==========")
-    print("Payload:", data)
 
     if data.get("object") != "instagram":
-        print("Not an Instagram event")
         return {"status": "ignored"}
 
     for entry in data.get("entry", []):
@@ -52,26 +50,16 @@ async def receive_message(request: Request):
             message_text = message.get("text")
 
             if not sender_id or not message_text:
-                print("No text message found")
                 continue
 
-            print("Incoming DM:", message_text)
-
             try:
-                # Generate AI response
-                print("Generating Groq response...")
 
                 ai_reply = await generate_reply(message_text)
-
-                print("Groq reply:", ai_reply)
-
                 # Send response to Instagram
                 result = await send_instagram_message(
                     recipient_id=sender_id,
                     message_text=ai_reply
                 )
-
-                print("Instagram response:", result)
 
             except Exception as e:
                 print("Message processing error:", str(e))
